@@ -2,15 +2,12 @@ package com.example.demo.controller;
 
 import com.example.demo.model.dto.UserAddRequest;
 import com.example.demo.model.dto.UserDto;
-import com.example.demo.repository.UserRepository;
 import com.example.demo.service.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-
-import javax.print.attribute.standard.Media;
 import java.util.List;
 import java.util.Map;
 
@@ -38,6 +35,17 @@ public class UserController {
     )
     public  ResponseEntity<Map<String, Object>> getAllUsers(){
         List<UserDto> result = userService.getAllUsers();
+        return ResponseEntity.status(HttpStatus.OK).body(Map.of(
+                "status", "succes",
+                "data", result
+        ));
+    }
+    @GetMapping(
+            path = "/api/users/{id}",
+            produces = MediaType.APPLICATION_JSON_VALUE
+    )
+    public ResponseEntity<Map<String, Object>> getUserById(@PathVariable ("id")String id){
+        UserDto result = userService.getUserById(id);
         return ResponseEntity.status(HttpStatus.OK).body(Map.of(
                 "status", "succes",
                 "data", result
