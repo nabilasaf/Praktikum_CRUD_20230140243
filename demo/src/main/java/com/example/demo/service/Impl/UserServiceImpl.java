@@ -20,14 +20,14 @@ public class UserServiceImpl implements UserService {
     private UserRepository userRepository;
     @Autowired
     private ValidationUtil validationUtil;
-    @Autowired
+    @Override
     public UserDto AddUser(UserAddRequest request){
         validationUtil.validate(request);
 
         User saveUser = User.builder()
                 .id(UUID.randomUUID().toString())
                 .name(request.getName())
-                .age(request.getName())
+                .age(request.getAge())
                 .build();
         userRepository.save(saveUser);
 
@@ -59,7 +59,7 @@ public class UserServiceImpl implements UserService {
         User user = User.builder()
                 .id(existingUser.getId())
                 .name(request.getName())
-                .age(request.getName())
+                .age(request.getAge())
                 .build();
         userRepository.save(user);
         return UserMapper.MAPPER.toUserDtoData(user);
